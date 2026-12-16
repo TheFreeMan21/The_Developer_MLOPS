@@ -20,3 +20,32 @@ jobs:
           version: "0.21.9"
           verb: call
           args: test
+
+  train:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Train the model with Dagger
+        uses: dagger/dagger-for-github@v8.4.1
+        with:
+          version: "0.21.9"
+          verb: call
+          args: train export --path=output
+
+      - name: Upload model artifact
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: model
+          path: output/artifacts/model.pkl
+
+  validate:
+    needs: train
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run model inference test
+        uses: lasselundstenjensen/itu-sdse-project-model-validator@main
+        with:
+          artifact_name: model
