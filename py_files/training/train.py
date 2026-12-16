@@ -6,6 +6,8 @@ import mlflow
 from mlflow.tracking.client import MlflowClient
 from mlflow.entities.model_registry.model_version_status import ModelVersionStatus
 import time
+import cloudpickle
+import src
 
 from src.config import *
 from src.utils.mlflow_utils import setup_mlflow_tracking
@@ -101,6 +103,11 @@ def main():
         # 7. Log and Register Pyfunc Wrapper
         wrapper = SimpleLoggingWrapper(model=cnn_model, threshold=optimal_threshold)
         mlflow.pyfunc.log_model("model_pyfunc", python_model=wrapper)
+
+        # 8. Export model.pkl for the course validator
+        cloudpickle.register_pickle_by_value(src)
+        with open(MODEL_PKL_PATH, "wb") as f:
+            cloudpickle.dump(wrapper, f)
 
         model_uri = f"runs:/{run.info.run_id}/model_pyfunc"
         model_details = mlflow.register_model(model_uri=model_uri, name=MODEL_NAME)

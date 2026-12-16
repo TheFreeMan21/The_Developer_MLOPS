@@ -16,6 +16,7 @@ DRIFT_BASELINE_STATS_PATH = ARTIFACT_DIR / "drift_baseline_stats.json"
 CLASS_NAMES_PATH = ARTIFACT_DIR / "class_names.json"
 IMAGE_STATISTICS_PATH = ARTIFACT_DIR / "image_statistics.json"
 INFERENCE_LOG_PATH = ARTIFACT_DIR / "inference_log.json"
+MODEL_PKL_PATH = ARTIFACT_DIR / "model.pkl"
 
 # MLflow Configuration
 EXPERIMENT_NAME = "vial_image_classification"
