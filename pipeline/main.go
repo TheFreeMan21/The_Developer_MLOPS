@@ -24,7 +24,7 @@ func (m *Pipeline) Base() *dagger.Container {
 		WithMountedCache("/root/.cache/pip", dag.CacheVolume("pip-cache")).
 		WithWorkdir("/app").
 		WithExec([]string{"pip", "install", "torch", "torchvision", "--index-url", "https://download.pytorch.org/whl/cpu"}).
-		WithFile("/app/requirements.txt", m.Source.File("notebooks/requirements.txt")).
+		WithFile("/app/requirements.txt", m.Source.File("py_files/training/requirements.txt")).
 		WithExec([]string{"pip", "install", "-r", "requirements.txt"}).
 		WithDirectory("/app", m.Source.Directory("py_files/training"))
 }

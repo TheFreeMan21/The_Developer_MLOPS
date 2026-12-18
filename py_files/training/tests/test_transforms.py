@@ -1,5 +1,5 @@
 from PIL import Image
-from src.data.build_features import define_transforms
+from src.features.build_features import define_transforms
 
 def test_transforms_turn_a_full_size_photo_into_3x64x64():
     photo = Image.new("RGB", (1600, 768))

@@ -1,4 +1,4 @@
-from src.data.build_features import split_dataset
+from src.features.build_features import split_dataset
 
 
 def make_fake_dataset(n_per_class=100):

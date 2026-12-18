@@ -1,18 +1,21 @@
-├── data/                      # Data directories (ignored by git, tracked by DVC)
 ├── artifacts/                 # Local output for models and statistics
+├── requirements.txt           # Python dependencies (installed by the Dagger Base function)
+├── pytest.ini                 # pytest config (pythonpath = ., testpaths = tests)
 ├── src/
 │   ├── __init__.py
 │   ├── config.py              # Hardcoded variables, paths, and hyperparameters
 │   ├── data/
-│   │   ├── __init__.py
-│   │   ├── make_dataset.py    # S3 downloads, DVC pulling, and raw data loading
+│   │   └── make_dataset.py    # S3 downloads and raw data loading
+│   ├── features/
 │   │   └── build_features.py  # PyTorch Transforms, Dataset class, and DataLoaders
 │   ├── models/
-│   │   ├── __init__.py
 │   │   ├── model.py           # The SimpleCNN architecture
 │   │   ├── train_model.py     # Training loops, evaluation, and threshold tuning
 │   │   └── wrapper.py         # SimpleLoggingWrapper for inference
 │   └── utils/
-│       ├── __init__.py
 │       └── mlflow_utils.py    # MLflow setup and logging helper functions
+├── tests/                     # pytest suite (model, data split, transforms)
 └── train.py                   # Main entry point script tying everything together
+
+Data lives in the repository-root data/ folder (DVC-tracked); the Dagger Data
+function copies it into the container next to this code.

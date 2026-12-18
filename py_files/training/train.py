@@ -12,7 +12,7 @@ import src
 from src.config import *
 from src.utils.mlflow_utils import setup_mlflow_tracking
 from src.data.make_dataset import pull_data_from_dvc, load_image_dataset
-from src.data.build_features import define_transforms, split_dataset, create_dataloaders, calculate_image_statistics
+from src.features.build_features import define_transforms, split_dataset, create_dataloaders, calculate_image_statistics
 from src.models.model import SimpleCNN
 from src.models.train_model import train_cnn_model, tune_threshold, evaluate_cnn_model, compute_baseline_statistics
 from src.models.wrapper import SimpleLoggingWrapper
